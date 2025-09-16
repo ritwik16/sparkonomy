@@ -1,4 +1,4 @@
-import { Invoice} from '../types';
+import { Invoice, TimePeriod} from '../types';
 
 
 
@@ -14,4 +14,10 @@ export const mockInvoices: Invoice[] = [
   { id: '9', clientName: 'Income Trend', amount: '₹1,25,000', dueDate: '2024-06-15', status: 'draft' },
   { id: '10', clientName: 'Income Trend', amount: '₹1,25,000', dueDate: '2024-06-15', status: 'paid' },
   { id: '11', clientName: 'Income Trend', amount: '₹1,25,000', dueDate: '2024-06-15', status: 'paid' },
+];
+
+export const timePeriods: TimePeriod[] = [
+  { label: '1Month', value: '1M', active: false },
+  { label: '3Months', value: '3M', active: true },
+  { label: '1Year', value: '1Y', active: false, premium: true },
 ];

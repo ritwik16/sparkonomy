@@ -4,18 +4,29 @@ import Header from "../components/header";
 import IncomeThread from "../components/income.thread";
 import PaymentOverview from "../components/payment.overview";
 import InvoiceView from "../components/invoice";
-import { mockInvoices } from "../data/mock.data";
+import { mockInvoices, timePeriods } from "../data/mock.data";
 import Footer from "../components/footer";
+import TimePeriodSection from "../components/time.period";
+import { useState } from "react";
+import { TimePeriod } from "../types";
 
 
 
 
 export default function InvoiceDashboard(){
+    const [selectedPeriod, setSelectedPeriod] = useState<TimePeriod>(timePeriods[1]); // 3Months default
+
+  const handlePeriodSelect = (period: TimePeriod) => {
+    setSelectedPeriod(period);
+  };
     return(
         <>
             <Header/>
             <AppContainer>
                     <CreatingInvoice/>
+                    <TimePeriodSection 
+                        periods={timePeriods} 
+                        onPeriodSelect={handlePeriodSelect} />
                     <PaymentOverview/>
                     <IncomeThread/>
                     <InvoiceView invoices={mockInvoices}/>
